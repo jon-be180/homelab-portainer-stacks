@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  litellm:
+    image: ghcr.io/berriai/litellm:v1.114.0
+    container_name: litellm
+    restart: unless-stopped
+    # The image entrypoint is the `litellm` CLI, so the config is passed as arguments.
+    command:
+      - "--config"
+      - "/app/config.yaml"
+      - "--port"
+      - "4000"
+      - "--num_workers"
+      - "1"
+    ports:
+      # Host port 4001: 4000 is taken by the pricool-dev API.
+      - "4001:4000"
+    environment:
+      - TZ=${TZ:-America/Guatemala}
+      # Master key that opencode sends as its API key (sk-...). Change it before deploying.
+      - LITELLM_MASTER_KEY=${LITELLM_MASTER_KEY:-sk-litellm-local}
+      # Upstream providers
+      - NVIDIA_API_KEY=${NVIDIA_API_KEY:-}
+      # Local Qwen on the MacBook (oMLX, OpenAI-compatible). The Docker host has no route to the
+      # LAN, so the tailnet address of the MacBook is used.
+      - OMLX_BASE_URL=${OMLX_BASE_URL:-http://100.77.176.25:8082/v1}
+      - OMLX_API_KEY=${OMLX_API_KEY:-1234}
+      - LITELLM_LOG=${LITELLM_LOG:-INFO}
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test:
+        - "CMD"
+        - "python"
+        - "-c"
+        - "import urllib.request; urllib.request.urlopen('http://localhost:4000/health/liveliness', timeout=5)"
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    labels:
+      - "com.docker.stack.name=litellm"
+      - "maintainer=homelab"
