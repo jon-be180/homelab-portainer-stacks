@@ -12,10 +12,9 @@ A collection of `docker-compose.yml` files for my Portainer stacks.
 | Home Assistant | `homeassistant/docker-compose.yml` | Home automation hub | `TZ`, `DOCKER_DATA_PATH` |
 | Immich | `immich/docker-compose.yml` | Photos & videos backup | `IMMICH_VERSION`, `UPLOAD_LOCATION`, `DB_PASSWORD`, `DB_USERNAME`, `DB_DATABASE_NAME`, `DB_DATA_LOCATION`, `EXTERNAL_PHOTOS` |
 | Jellyfin | `jellyfin/docker-compose.yml` | Media server | `DOCKER_DATA_PATH`, `SHOWS_PATH`, `MOVIES_PATH`, `GAMES_PATH`, `SERVER_IP` |
-| LiteLLM Proxy | `litellm/docker-compose.yml` | Central model routing (local Qwen via oMLX + NVIDIA NIM) | `LITELLM_MASTER_KEY`, `NVIDIA_API_KEY`, `OMLX_BASE_URL`, `OMLX_API_KEY` |
 | Navidrome | `navidrome/docker-compose.yml` | Music server | `ND_BASEURL`, `DOCKER_DATA_PATH`, `DOCKER_MUUSIC_PATH` |
 | Nginx Proxy Manager | `nginx-proxy-manager/docker-compose.yml` | Reverse proxy + step-CA + Cloudflare tunnel | `TZ`, `SSD_PATH`, `LOCAL_IP`, `TUNNEL_TOKEN` |
-| Opencode | `opencode/docker-compose.yml` | AI coding agent server | `DOCKER_DATA_PATH` |
+| Opencode | `opencode/docker-compose.yml` | AI coding agent server + LiteLLM routing proxy | `DOCKER_DATA_PATH`, `OPENCODE_PASSWORD`, `LITELLM_MASTER_KEY`, `NVIDIA_API_KEY`, `OMLX_BASE_URL`, `OMLX_API_KEY` |
 | OpenSpeedTest | `openspeedtest/docker-compose.yml` | Internet speed test | `TZ`, `SET_SERVER_NAME`, `CLOUDFLARE_TUNNEL_TOKEN` |
 | qBittorrent + Radarr + Sonarr + Tdarr | `qbittorrent/docker-compose.yml` | Media download & processing | `WEB_PORT`, `TIMEZONE`, `CONF_PATH`, `DATA_PATH`, `MOVIES_PATH`, `SHOWS_PATH`, `RADARR_CONF_PATH`, `SONARR_CONF_PATH`, `DOCKER_DATA_PATH` |
 | Syncthing | `syncthing/docker-compose.yml` | File sync (SSD + HDD instances) | `DOCKER_DATA_PATH`, `BACKUP_SSD_DATA_PATH`, `BACKUP_HDD_DATA_PATH` |
