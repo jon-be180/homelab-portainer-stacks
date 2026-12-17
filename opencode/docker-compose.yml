@@ -68,7 +68,7 @@ services:
       - OMLX_API_KEY=${OMLX_API_KEY:-1234}
       - LITELLM_LOG=${LITELLM_LOG:-INFO}
     volumes:
-      - ./litellm-config.yaml:/app/config.yaml:ro
+      - ${DOCKER_DATA_PATH}/opencode/litellm/config.yaml:/app/config.yaml:ro
     healthcheck:
       test:
         - "CMD"
