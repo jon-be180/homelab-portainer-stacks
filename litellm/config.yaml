@@ -1,0 +1,56 @@
+# LiteLLM Proxy — one routing layer between opencode and the upstream providers.
+#
+# opencode -> litellm (:4001) -> oMLX on the MacBook (tailnet) / NVIDIA NIM
+#
+# The model names below are the ids opencode selects (`litellm/<model_name>`).
+# `os.environ/...` values are read from the container environment (see docker-compose.yml).
+
+model_list:
+  # Local Qwen on the MacBook (oMLX, OpenAI-compatible, reached over Tailscale)
+  - model_name: qwen3.6-35b
+    litellm_params:
+      model: openai/Qwen3.6-35B-A3B-4bit
+      api_base: os.environ/OMLX_BASE_URL
+      api_key: os.environ/OMLX_API_KEY
+      timeout: 600
+
+  - model_name: qwen3-coder-30b
+    litellm_params:
+      model: openai/Qwen3-Coder-30B-A3B-Instruct-4bit
+      api_base: os.environ/OMLX_BASE_URL
+      api_key: os.environ/OMLX_API_KEY
+      timeout: 600
+
+  # Upstream cloud model (NVIDIA NIM) — the fallback when the MacBook cannot load the model
+  - model_name: minimax-m3.1-flash
+    litellm_params:
+      model: nvidia_nim/minimaxai/minimax-m3.1-flash
+      api_key: os.environ/NVIDIA_API_KEY
+
+  # Stable alias for the default chat model
+  - model_name: chat
+    litellm_params:
+      model: openai/Qwen3.6-35B-A3B-4bit
+      api_base: os.environ/OMLX_BASE_URL
+      api_key: os.environ/OMLX_API_KEY
+      timeout: 600
+
+router_settings:
+  routing_strategy: simple-shuffle
+  num_retries: 2
+  timeout: 600
+  allowed_fails: 1
+  # The MacBook returns HTTP 507 when oMLX cannot fit the model in RAM, so every
+  # local model falls back to the cloud model instead of failing the request.
+  fallbacks:
+    - qwen3.6-35b: ["minimax-m3.1-flash"]
+    - qwen3-coder-30b: ["minimax-m3.1-flash"]
+    - chat: ["minimax-m3.1-flash"]
+
+litellm_settings:
+  drop_params: true
+  request_timeout: 600
+  set_verbose: false
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
