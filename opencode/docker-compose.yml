@@ -12,6 +12,7 @@ services:
       - XDG_DATA_HOME=/data/.opencode
       - OPENCODE_CONFIG_CONTENT='{"$schema":"https://opencode.ai/config.json","share":"auto"}'
       - OPENCODE_PASSWORD=${OPENCODE_PASSWORD:-pass}
+      - LITELLM_MASTER_KEY=${LITELLM_MASTER_KEY:-sk-litellm-local}
     volumes:
       - ${DOCKER_DATA_PATH}/opencode/data:/data
       - ${DOCKER_DATA_PATH}/opencode/config:/app/config
